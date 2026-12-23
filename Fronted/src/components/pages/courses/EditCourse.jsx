@@ -8,6 +8,7 @@ import toast from "react-hot-toast";
 
 const EditCourse = () => {
   const params = useParams();
+  const [loading, setloading] = useState(false);
 
   // console.log("debuging", params);
   const {
@@ -29,14 +30,14 @@ const EditCourse = () => {
         .then((result) => {
           // console.log("final result", result);
           if (result.status == 200) {
-            console.log("this is data", result);
+            // console.log("this is data", result);
             reset({
               title: result.data.title,
-              category: result.data.category,
-              level: result.data.level,
-              language: result.data.language,
+              category_id: result.data.categoryID,
+              level: result.data.levelID,
+              language: result.data.languageID,
               description: result.data.description,
-              sell_price: result.data.sell_price,
+              sell_pricing: result.data.price,
               cross_price: result.data.cross_price,
             });
           } else {
@@ -53,6 +54,7 @@ const EditCourse = () => {
   const [language, setLanguage] = useState([]);
 
   const onSubmit = async (data) => {
+    setloading(true);
     await fetch(`${apiURL}/Courses/meta-data`, {
       method: "GET",
       headers: {
@@ -63,6 +65,7 @@ const EditCourse = () => {
     })
       .then((res) => res.json())
       .then((result) => {
+        setloading(false);
         // console.log(result);
         if (result.status == 200) {
           toast.success(result.message);
@@ -132,6 +135,7 @@ const EditCourse = () => {
                         <h4 className="h5 border-bottom pb-3 mb-3">
                           Course Details
                         </h4>
+                        {/* name */}
                         <div className="mb-3">
                           <label className="form-label" htmlFor="title">
                             Title
@@ -240,7 +244,7 @@ const EditCourse = () => {
                         <h4 className="h5 border-bottom pb-3 mb-3">Pricing</h4>
                         {/* Sell Pricing */}
                         <div className="mb-3">
-                          <label className="form-label" htmlFor="sell-pricing">
+                          <label className="form-label" htmlFor="sell_pricing">
                             Sell Pricing
                           </label>
                           <input
@@ -271,10 +275,11 @@ const EditCourse = () => {
                         </div>
                         {/* save Button */}
                         <button
+                          disabled={loading}
                           type="submit"
                           className="btn btn-sm btn-primary"
                         >
-                          Save
+                          {loading == false ? "Save" : "Please wait ..."}
                         </button>
                       </div>
                     </div>

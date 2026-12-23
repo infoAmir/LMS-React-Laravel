@@ -75,4 +75,60 @@ class CourseCountroller extends Controller
 
         ], 200);
     }
+
+
+
+
+
+    public function update($id, Request $request)
+    {
+        $course = Course::find($id);
+        if ($course == null) {
+            return response()->json([
+                "status" => 404,
+                'message' => 'Course is now exist',
+            ], 404);
+        }
+
+        $validator = Validator::make($request->all(), [
+            'title' => 'required|min:5| max:100',
+            'category' => 'required',
+            'level' => 'required',
+            'language' => 'required',
+            'sell_Price' => 'required',
+
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                "status" => 400,
+                "errors" => $validator->errors(),
+            ], 400);
+        }
+
+
+        if ($validator->fails()) {
+            return response()->json([
+                'status' => 400,
+                'error' => $validator->errors()
+
+            ], 400);
+        }
+
+
+        $course->title = $request->title;
+        $course->categoryID = $request->category;
+        $course->levelID = $request->level;
+        $course->languaageID = $request->lanuage;
+        $course->price = $request->sell_Price;
+        $course->cross_price = $request->cross_price;
+        $course->description = $request->description;
+        $course->save();
+
+        return response()->json([
+            'status' => 200,
+            'data' => $course,
+            'message' => 'Course Updated Successfully',
+        ], 200);
+    }
 }

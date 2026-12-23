@@ -15,12 +15,13 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
 
     Route::get('/Courses/meta-data', [CourseCountroller::class, 'Metadata']);
     Route::post('/Courses', [CourseCountroller::class, 'store']);
+    Route::get('/Courses/{id}', [CourseCountroller::class, 'showCourse']);
+    Route::put('/Courses/{id}', [CourseCountroller::class, 'update']);
 });
 
-Route::get('/Courses/{id}', [CourseCountroller::class, 'showCourse']);
 
 
-
+ 
 
 Route::get('/user', function (Request $request) {
     return $request->user();
